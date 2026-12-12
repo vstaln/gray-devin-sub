@@ -1140,7 +1140,7 @@ fn find(live: &[LiveSession], turn: &PreparedTurn) -> Result<FindResult, &'stati
                 ),
             }
         };
-        if s.parked.is_some() {
+        if s.parked.is_some() || miss == "prefix" {
             let diverge = s
                 .absorbed
                 .iter()
@@ -1166,7 +1166,8 @@ fn find(live: &[LiveSession], turn: &PreparedTurn) -> Result<FindResult, &'stati
                 .unwrap_or_default();
             crate::chat::pool_event(
                 &format!(
-                    "parked_miss:{miss}\tabsorbed={} input={} diverge={diverge:?} kind={kind} keys={keys}\t{}",
+                    "{}_miss:{miss}\tabsorbed={} input={} diverge={diverge:?} kind={kind} keys={keys}\t{}",
+                    if s.parked.is_some() { "parked" } else { "pool" },
                     s.absorbed.len(),
                     turn.input.len(),
                     crate::chat::tail_shape(&s.absorbed, &turn.input)
