@@ -88,10 +88,6 @@ pub fn provider() -> ProviderDecl {
                 tool_choice: Some("auto".to_string()),
                 parallel_tool_calls: Some(true),
                 text_verbosity: Some("low".to_string()),
-                // Devin's own prompt cache lasts ~6s, but pooled sessions
-                // are kept warm by keepalives for KEEPALIVE_IDLE_MAX of
-                // user idleness (see session.rs); that is the window the
-                // host's warmth timer and expiry compaction should see.
                 cache_ttl_secs: Some(120),
             },
             headers: vec![ProviderHeaderDecl {
